@@ -1,24 +1,47 @@
 ---
+import CheckIcon from "../assets/check.svg";
+import CopyIcon from "../assets/copy.svg";
 import Button from "../components/button.astro";
 import Layout from "../layouts/StandardLayout.astro";
 ---
 
-<Layout>
+<Layout
+    title="Advent of Code"
+    description="Join the init Advent of Code leaderboard."
+>
     <section class="space-y-4">
         <p>
             It is finally time for <a
                 href="https://adventofcode.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-semibold">Advent of Code</a
+                class="hover:underline underline-offset-4">Advent of Code</a
             >!
         </p>
         <p>We have a team which you can join via this code:</p>
         <div
-            class="border px-4 py-2 flex w-fit gap-4 items-center justify-between"
+            class="border bg-black flex w-fit items-stretch justify-between"
         >
-            <code>5852047-2b2bcfb6</code>
+            <code id="aoc-code" class="px-4 h-10 flex items-center">5852047-2b2bcfb6</code>
+            <button
+                id="copy-code"
+                type="button"
+                class="bg-primary text-black size-10 shrink-0 flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer"
+                aria-label="Copy join code"
+                title="Copy"
+            >
+                <CopyIcon id="icon-copy" class="size-5" />
+                <CheckIcon id="icon-check" class="size-5 hidden" />
+            </button>
         </div>
+        <p>
+            Enter it on the <a
+                href="https://adventofcode.com/leaderboard/private"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:underline underline-offset-4">private leaderboard page</a
+            >.
+        </p>
         <a transition:name="aoc" href="/" class="block w-fit pt-4">
             <Button variant="secondary" link> Back </Button>
         </a>
@@ -36,7 +59,30 @@ import Layout from "../layouts/StandardLayout.astro";
 </template>
 
 <script>
-    
+    function setupCopy() {
+        const btn = document.getElementById("copy-code");
+        const code = document.getElementById("aoc-code");
+        if (!btn || !code) return;
+        const copyIcon = document.getElementById("icon-copy");
+        const checkIcon = document.getElementById("icon-check");
+        btn.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(code.textContent ?? "");
+                copyIcon?.classList.add("hidden");
+                checkIcon?.classList.remove("hidden");
+                btn.title = "Copied!";
+            } catch {
+                btn.title = "Copy failed";
+            }
+            setTimeout(() => {
+                copyIcon?.classList.remove("hidden");
+                checkIcon?.classList.add("hidden");
+                btn.title = "Copy";
+            }, 1500);
+        });
+    }
+    document.addEventListener("astro:page-load", setupCopy);
+
     function respawn(small: boolean) {
         const container = document.getElementById("snow-container");
         const flakeTemplate = document.getElementById(
