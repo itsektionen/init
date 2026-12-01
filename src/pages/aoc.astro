@@ -36,12 +36,14 @@ import Layout from "../layouts/StandardLayout.astro";
 </template>
 
 <script>
-    const container = document.getElementById("snow-container")!;
-    const flakeTemplate = document.getElementById(
-        "snowflake",
-    ) as HTMLTemplateElement;
-
+    
     function respawn(small: boolean) {
+        const container = document.getElementById("snow-container");
+        const flakeTemplate = document.getElementById(
+            "snowflake",
+        ) as HTMLTemplateElement | null;
+        if (!container || !flakeTemplate) return;
+        
         container.innerHTML = "";
         for (let i = 0; i < (small ? 20 : 100); i++) {
             const flake = flakeTemplate.content.cloneNode(true) as HTMLElement;
@@ -70,5 +72,7 @@ import Layout from "../layouts/StandardLayout.astro";
     // 40rem == tw "sm"
     const smallMq = window.matchMedia("(width <= 40rem)");
     smallMq.addEventListener("change", (event) => respawn(event.matches));
-    respawn(smallMq.matches);
+    document.addEventListener("astro:page-load", () =>
+        respawn(smallMq.matches),
+    );
 </script>
