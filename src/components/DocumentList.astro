@@ -52,7 +52,7 @@ const { currentDocPath } = Astro.props as Props;
           .map((doc) => (
             <li>
               <a
-                class={`block w-fit underline underline-offset-4 ${currentDocPath === doc.path ? "opacity-60" : "hover:opacity-80"}`}
+                class:list={["link block w-fit", currentDocPath === doc.path && "opacity-60"]}
                 href={getDocumentUrl(doc)}
               >
                 {doc.name}
@@ -64,7 +64,7 @@ const { currentDocPath } = Astro.props as Props;
   ))}
   <a
     href={feeds.all.path}
-    class="mt-4 flex w-fit items-center gap-2 text-sm font-bold text-muted hover:text-primary transition-colors"
+    class="mt-4 flex w-fit items-center gap-2 text-sm font-bold link text-muted hover:text-primary transition-colors"
   >
     <FeedIcon class="size-3" />
     All documents
